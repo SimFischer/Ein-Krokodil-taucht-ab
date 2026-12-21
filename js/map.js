@@ -152,13 +152,28 @@ const MAP_SVG = `
   <g class="markers"></g>
 </svg>`;
 
+// Knopf-Positionen passend zum Kartenbild img/karte.* (nur wenn das Bild vorhanden ist)
+const BILD_POS = {
+  haus: [250, 150], loch: [400, 250], auftauchen: [820, 222], tonne: [1040, 175], baumarkt: [1470, 150],
+  dilemma: [330, 590], eid: [760, 590], floss: [1330, 590], lager: [700, 780]
+};
+
 export function createMap(container, { onOpen }) {
   container.innerHTML = MAP_SVG;
   const svg = container.querySelector('svg');
   const reveals = svg.querySelector('.reveals');
   const markers = svg.querySelector('.markers');
   const mapBild = svg.querySelector('.map-bild');
-  findeBild(BILD.karte).then(src => { if (src) { mapBild.setAttribute('href', src); svg.classList.add('has-bild'); } else mapBild.remove(); });
+  let mitBild = false;
+  let lastState = null;
+  const pos = s => (mitBild && BILD_POS[s.id]) || [s.x, s.y];
+  findeBild(BILD.karte).then(src => {
+    if (!src) { mapBild.remove(); return; }
+    mapBild.setAttribute('href', src);
+    svg.classList.add('has-bild');
+    mitBild = true;
+    if (lastState) update(lastState);
+  });
   const torch = svg.querySelector('.torch');
   const revealCircles = new Map();
   let fresh = null;
@@ -184,7 +199,7 @@ export function createMap(container, { onOpen }) {
     const locked = status === 'locked';
     const g = svgEl('g', {
       class: `station-marker ${status}${fresh === station.id ? ' fresh' : ''}`,
-      transform: `translate(${station.x} ${station.y})`,
+      transform: `translate(${pos(station).join(' ')})`,
       role: 'button',
       tabindex: '0',
       'aria-label': locked ? 'Verschlossene Station' : station.name
@@ -249,6 +264,7 @@ export function createMap(container, { onOpen }) {
   }
 
   function update(state) {
+    lastState = state;
     markers.replaceChildren(...STATIONS.map(s => marker(s, state.stations[s.id])));
     for (const s of STATIONS) {
       if (s.y < GROUND) continue;
