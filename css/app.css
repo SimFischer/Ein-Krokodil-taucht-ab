@@ -584,3 +584,39 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .bild-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 2rem; background: #000d; animation: rise .4s ease-out; }
 .bild-overlay img { max-width: 100%; max-height: calc(100% - 7rem); border-radius: 16px; box-shadow: 0 20px 60px #000; }
 .bild-overlay p { margin: 0; font: 700 1.6rem var(--display); color: #fff; }
+
+/* Station „Der Baumarkt“ */
+.markt-svg .markt-sign { font: 700 46px var(--display); text-anchor: middle; fill: #c0521a; letter-spacing: .08em; }
+.markt-svg .slot rect { fill: #2b2f36; stroke: #7a5510; stroke-width: 4; }
+.markt-svg .slot text { font: 700 44px var(--display); text-anchor: middle; fill: #6b7280; }
+.markt-svg .slot.open rect { fill: #fff6d8; }
+.markt-svg .slot.open text { fill: #b5410f; }
+.markt-svg .slot.fresh { animation: slot-turn .6s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes slot-turn { 0% { scale: 1 .1; } 60% { scale: 1 1.2; } 100% { scale: 1 1; } }
+.markt-svg .shackle { transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
+.markt-svg.unlocked .shackle { translate: 0 -40px; }
+.markt-svg .gate { transition: transform 1.2s ease-in-out .6s; transform-box: fill-box; }
+.markt-svg .gate.left { transform-origin: 0 50%; }
+.markt-svg .gate.right { transform-origin: 100% 50%; }
+.markt-svg.unlocked .gate.left { transform: scaleX(.25); }
+.markt-svg.unlocked .gate.right { transform: scaleX(.25); }
+.markt-svg.unlocked .padlock { transition: translate 1s ease-in .8s, opacity 1s .8s; translate: 0 120px; opacity: 0; }
+.markt-svg .dog { font: 90px var(--emoji); }
+.markt-svg .beam { animation: breathe 2.6s ease-in-out infinite; }
+.markt-svg.alarm .police { animation: blaulicht .5s steps(2) 8; }
+@keyframes blaulicht { 0% { opacity: .35; fill: #2a5cff; } 50% { opacity: .3; fill: #ff2a2a; } 100% { opacity: 0; } }
+.markt-frage { padding: 1rem 1.2rem; border-radius: 14px; background: #142320; }
+.markt-frage.shake { animation: shake .4s; }
+.markt-q { margin: .2rem 0 .8rem; font: 700 1.45rem/1.35 var(--display); }
+.markt-antworten { display: grid; gap: .5rem; }
+.markt-antwort { padding: .8rem 1rem; border-radius: 12px; border: 2px solid #2f5a4c; background: #1a2c29; color: inherit; font-size: 1.2rem; text-align: left; cursor: pointer; }
+.markt-antwort:hover { border-color: var(--gold); }
+.markt-antwort.wrong { background: #4a1f1f; border-color: #7a2a2a; opacity: .7; text-decoration: line-through; }
+.pump { display: grid; gap: .5rem; margin: 1rem 0; }
+.pump-stufe { display: flex; align-items: baseline; gap: 1rem; padding: .6rem; border-radius: 12px; background: #1a2c29; opacity: .35; transition: opacity .3s; }
+.pump-stufe.on { opacity: 1; animation: bump .5s; }
+.pump-label { flex: 0 0 6.5rem; font-size: .95rem; color: var(--gold); }
+.pump-wort { font-family: var(--display); }
+.pump-stufe:nth-child(1) .pump-wort { font-size: 1.3rem; }
+.pump-stufe:nth-child(2) .pump-wort { font-size: 1.8rem; }
+.pump-stufe:nth-child(3) .pump-wort { font-size: 2.4rem; color: var(--gold); }

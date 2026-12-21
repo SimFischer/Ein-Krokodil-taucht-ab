@@ -22,7 +22,7 @@ export const STATIONS = [
     plan: 'Lebensmittel richtig lagern und retten statt wegwerfen: Die Klasse sortiert am Board. Ein Zähler zeigt, wie viel sie gerettet hat.' },
   { id: 'tonne', name: 'Die Mülltonne', icon: '🗑️', x: 1290, y: 222, type: 'tonne', kapitel: 'Kap. 8', stunden: 'Std. 14',
     plan: 'Pro-und-Contra-Waage zum Containern: Argumente in die Waagschalen legen, am Ende stimmt die Klasse ab. Mit Hintergrundinfo zur Rechtslage für die Lehrkraft.' },
-  { id: 'baumarkt', name: 'Der Baumarkt', icon: '🔨', x: 1475, y: 222, type: 'todo', kapitel: 'Kap. 9–10', stunden: 'Hörverstehen',
+  { id: 'baumarkt', name: 'Der Baumarkt', icon: '🔨', x: 1475, y: 222, type: 'baumarkt', kapitel: 'Kap. 9–10', stunden: 'Hörverstehen',
     plan: 'Der Einbruch im Baumarkt: Spannungsstation mit dem Hörtext. Das Codeschloss öffnet sich Buchstabe für Buchstabe mit jeder richtigen Antwort.' },
   { id: 'floss', name: 'Das Floß', icon: '🛶', x: 1330, y: 640, type: 'todo', kapitel: 'Kap. 11',
     plan: 'Das Krokodilfloß entsteht Brett für Brett. Dazu das Schattenkino wie bei Leo: Das Smartboard wird zur leuchtenden Leinwand mit Kanal-Kulisse, die Klasse spielt davor die Floßfahrt.' },
@@ -368,4 +368,37 @@ export const TONNE = {
     { id: 'nein', label: 'verbieten', icon: '👎' }
   ],
   ueberleitung: 'Doch die Bande braucht nicht nur Essen – sie will auch Baumaterial besorgen. Wie das ausgeht, erfahrt ihr im Baumarkt.'
+};
+
+// Station „Der Baumarkt“ (Kapitel 9–10, Std. 16–17 und Hörverstehen)
+export const BAUMARKT = {
+  hoertext: { key: 'baumarkt', titel: 'Der Einbruch in den Baumarkt', auftrag: 'Hört genau zu! Ihr braucht die Informationen, um das Codeschloss zu knacken.' },
+  code: 'FLOSSBAU',
+  fragen: [
+    { f: 'Was wartet direkt über dem Kanaldeckel auf die Bande?', a: ['ein knurrender Wachhund', 'ein Wachmann mit Taschenlampe', 'ein Polizeiauto'], s: 'S. 110' },
+    { f: 'Tom will den Kanaldeckel auf den Hund fallen lassen. Was sagt Paul?', a: ['Niemals – wir verletzen kein Tier!', 'Gute Idee, aber leise!', 'Lieber Steine werfen.'], s: 'S. 111' },
+    { f: 'Wie setzen sie den Hund außer Gefecht?', a: ['Paul legt ihm eine Schlinge aus Karas Gürtel um das Maul.', 'Paul verpasst ihm einen Kinnhaken.', 'Sie binden ihn mit einem Seil fest.'], s: 'S. 114' },
+    { f: 'Wie fühlt sich Paul dabei?', a: ['Seine Stimme und seine Finger zittern.', 'Er ist ganz entspannt.', 'Er lacht den Hund aus.'], s: 'S. 114' },
+    { f: 'Wer versucht, in das Gebäude zu kommen?', a: ['Leo und Paul', 'die ganze Bande', 'Tom und Ole'], s: 'S. 117' },
+    { f: 'Was machen die anderen in der Zeit?', a: ['Sie bringen die Wasserkanister zurück in den Kanal.', 'Sie stehen Schmiere am Eingang.', 'Sie holen Essen aus dem Container.'], s: 'S. 117' },
+    { f: 'Warum geht Linus verloren?', a: ['Er wollte schnell noch Töpfe mit Küchenkräutern holen.', 'Er hat sich im Baumarkt verirrt.', 'Er ist eingeschlafen.'], s: 'Kap. 10' },
+    { f: 'Wo verstecken sich die Kinder vor der Polizei?', a: ['in einer schmalen Zulaufröhre', 'im Werkzeugregal', 'in einer Holzkiste'], s: 'Kap. 10' }
+  ],
+  helden: {
+    auftrag: 'Paul erzählt später selbst von der Aktion – und übertreibt, um besonders heldenhaft zu wirken. Schreibt Pauls Erzählung in euer Heft. Verwendet viele Adjektive in Steigerungsformen!',
+    beispiel: 'Als ich den schweren Kanaldeckel öffnen wollte, sah ich den größten Wachhund der Welt …',
+    adjektive: ['schwer', 'groß', 'gefährlich', 'dunkel', 'mutig', 'laut', 'scharf', 'stark', 'schnell', 'gut', 'nah', 'hoch'],
+    rueckmeldung: ['Wie hat euch der Text gefallen?', 'Wurden die Adjektive treffend und sinnvoll verwendet?', 'Habt ihr einen Verbesserungstipp?']
+  },
+  gewissen: {
+    frage: 'Paul ist bei der Aktion nicht wohl – aber es geht um Orinokos Leben. Ist der Einbruch in Ordnung?',
+    impulse: [
+      'Wem gehören die Sachen, die die Bande mitnimmt?',
+      'Wer hat am nächsten Morgen den Schaden?',
+      'Gibt es einen anderen Weg, an Material für ein Floß zu kommen?',
+      'Darf man etwas Verbotenes tun, um ein Tier zu retten?',
+      'Wie würdet ihr euch an Pauls Stelle fühlen?'
+    ],
+    ausblick: 'Merkt euch eure Gedanken: Am Ende schreibt ihr Herrn Stoll vom Baumarkt einen Brief.'
+  }
 };

@@ -11,6 +11,7 @@ import { createBande } from './bande.js';
 import { createEid } from './eid.js';
 import { createVorrat } from './vorrat.js';
 import { createTonne } from './tonne.js';
+import { createBaumarkt } from './baumarkt.js';
 import { initTeacher } from './teacher.js';
 import { BILD, findeBild, portrait } from './bilder.js';
 
@@ -77,6 +78,7 @@ function openStation(id) {
   else if (station.type === 'lager') createLager(stationBody, { onComplete });
   else if (station.type === 'loch') activeStation = createLoch(stationBody, { onComplete });
   else if (station.type === 'fund') createFund(stationBody, { onComplete });
+  else if (station.type === 'baumarkt') activeStation = createBaumarkt(stationBody, { onComplete });
   else if (station.type === 'tonne') activeStation = createTonne(stationBody, { onComplete });
   else if (station.type === 'vorrat') createVorrat(stationBody, { onComplete });
   else if (station.type === 'eid') activeStation = createEid(stationBody, { onComplete });
