@@ -1,0 +1,9 @@
+# Urheberrechtlich geschützte Audiodateien nie hochladen
+*.mp3
+*.m4a
+*.wav
+*.pdf
+*.pptx
+.DS_Store
+Thumbs.db
+desktop.ini
