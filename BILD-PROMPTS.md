@@ -116,60 +116,76 @@ Format **1:1**, das Hauptmotiv groß in der Mitte, denn auf der Karte erscheint 
 
 ## 6. Hintergrundkarte → `img/karte.png`
 
-Format **16:9**, so groß wie möglich (am besten 2400 × 1350 oder mehr). Die Karte ist das größte Bild der App und füllt das ganze Smartboard.
+Format **16:9**, so groß wie möglich (am besten 2400 × 1350 oder mehr). Die Karte ist das größte Bild der App und füllt das ganze Smartboard. Ist sie da, schaltet die App die Dunkelheit unter der Erde ab, und das ganze Bild ist zu sehen.
 
-Die Stationsknöpfe liegen an festen Stellen über dem Bild. Damit Bild und Knöpfe zusammenpassen, gibt der Prompt die Aufteilung in Prozent vor (von links / von oben). Bildgeneratoren halten sich nie ganz genau daran, die Reihenfolge der Bereiche sollte aber stimmen.
+Die Stationsknöpfe liegen an festen Stellen über dem Bild. Deshalb gibt der Prompt die Aufteilung in Prozent vor (von links / von oben). Bildgeneratoren halten sich nie ganz genau daran, die Reihenfolge der Bereiche sollte aber stimmen.
 
-### Prompt
+Kinder schauen genau hin. Deshalb enthält der Prompt **Logikregeln**: Jede Leiter, jedes Rohr und jede Tür muss irgendwo sinnvoll hinführen.
+
+### Prompt für ein neues Bild
 
 ```
 [Stilblock aus Abschnitt 2]
 
-Very wide 16:9 cut-away cross-section of a German city street and the sewer system underneath, like a detailed wimmelbild for children. Highest possible resolution, lots of small details. No people, no animals, no text.
+Very wide 16:9 cut-away cross-section of a German city street and the sewer system underneath, like a detailed wimmelbild for children. Highest possible resolution, lots of small details. No people, no text.
 
 SURFACE (top 25 % of the picture), a street at dusk, seen from the side:
-- Far left (0–25 % from the left): a small old apartment house with warm lit windows (Paul's home). Directly in front of it, in the pavement, an OPEN manhole with its round cover pushed aside.
-- Middle (35–60 %): more city houses and a street lamp. In the middle of the road a second round manhole cover (closed).
-- Right (65–82 %): a supermarket with green waste containers at its side.
-- Far right (82–100 %): a hardware store with wooden boards and tools in the window.
-- Between the buildings there should be some space – they are neighbours on one long street, not glued together.
+- Far left (0–25 %): a small old apartment house with warm lit windows (Paul's home). In the pavement in front of it an OPEN manhole, its round cover pushed aside.
+- Middle (35–60 %): more city houses, a tree and a street lamp. A closed round manhole cover in the road.
+- Right (65–82 %): a supermarket with green waste containers. Far right (82–100 %): a hardware store with boards and tools in the window.
+- Street drains (small rectangular iron grates in the gutter) at the places where pipes go down.
 
-SHAFTS: three vertical brick shafts with iron ladders (at about 28 %, 50 % and 88 % from the left). Each ladder goes ALL THE WAY UP through the earth and ends directly under a round manhole cover in the street, so it is clear that these are the entrances from the street. Nothing is bricked up at the top, no lamp at the top of the shafts.
+SHAFTS: three vertical brick shafts with iron ladders (at about 28 %, 50 % and 88 % from the left). Each shaft starts at a manhole cover in the street, goes down through openings in the ceiling of the upper tunnel, crosses the upper tunnel, goes on through openings into the lower tunnel, and the ladder stands firmly on the walkway of the LOWER tunnel. You must be able to climb from the street all the way down without a gap.
 
-UPPER SEWER (about 45–58 % from the top): a long horizontal brick tunnel with a walkway and light-blue water, running across the whole width.
+UPPER SEWER (about 45–58 % from the top) and LOWER SEWER (about 64–76 % from the top): two long horizontal brick tunnels with walkways on the side and light-blue water, across the whole width.
 
-LOWER SEWER (about 64–76 % from the top): a second, parallel brick tunnel with water. Short shafts connect the two tunnels.
+UNDERGROUND ROOMS (bottom 22 %), each with an open arched doorway or short stairs from the walkway of the lower tunnel, so you can see how to walk in:
+- Bottom left (10–30 %): a small storage room with shelves of tins, jars, sacks and crates.
+- Bottom centre to right (40–75 %), THE BIGGEST ROOM: a medieval vaulted hall, the secret hideout of a children's gang. Two rows of thick square pillars, main hall and two side aisles. A fire burns in an iron basket at the far end; around it a loose circle of at least eight old armchairs, sofas and chairs. Sleeping places with mattresses and blankets behind the pillars, crates as bedside tables, crates for clothes, a camping kitchen, a sewer map on the wall, a bicycle on a stand with dynamos and a spotlight.
+- Bottom right (80–100 %): a steamy warm water basin under an old laundry. Warm water pours in from a thick pipe coming from the right edge of the picture.
 
-UNDERGROUND ROOMS (bottom 22 % of the picture), reachable from the lower tunnel through arched doorways:
-- Bottom left (10–30 %): a small storage room with shelves of tins, jars, sacks and wooden crates.
-- Bottom centre to right (40–75 %), THE BIGGEST ROOM: the secret hideout of a children's gang in an old medieval vaulted hall, much bigger and deeper than the other rooms. Two rows of mighty square brick pillars divide it into a main hall and two narrow side aisles. At the far end of the main hall a small fire burns in an iron fire basket. Around the fire, in a loose circle, MANY old worn armchairs, sofas and chairs (at least eight seats). Behind the pillars on one side: sleeping places with mattresses, pillows and blankets, little bedside tables made of old crates and cardboard boxes. On the other side: a row of wooden crates for clean clothes and towels, a camping kitchen with a big pot, a map of the sewers pinned to the wall, and an old bicycle on a stand with many dynamos and cables leading to a spotlight. Warm, cosy firelight.
-- Bottom right (80–100 %): a steamy, warm water basin under an old industrial laundry. The warm water flows in from a thick pipe that comes from the laundry above (from the right edge of the picture) – NOT from a ladder or shaft. Steam, washing machines in the background.
+LIFE IN THE SEWER: rats running along the walkways and peeking out of holes, a spider web in a corner, a few cockroaches, a frog on a ledge, a bat hanging from a ceiling, a rubber duck and a lost shoe drifting in the water.
 
-Light: the surface in soft dusk colours; underground dark with warm yellow lamps and firelight, so the hideout glows.
+LOGIC RULES – please check every one:
+1. Every ladder is connected at the top to a manhole cover and at the bottom stands on a walkway. No ladder ends in a wall or in mid-air.
+2. Every pipe starts at something that collects water (a street drain grate, a gutter downpipe of a house) and ends with an open outlet in a tunnel wall where water visibly flows out. No pipe starts under plain paving or ends in solid brick.
+3. Tree roots only directly below a tree.
+4. Every room has a visible open entrance. No room is closed off by a wall.
+5. The water in both tunnels flows in the same direction.
 ```
 
-### Wenn das Bild schon fast passt: Korrektur-Prompts
+### Korrektur-Prompts für dein aktuelles Bild
 
-Statt alles neu zu erzeugen, kannst du in ChatGPT oder Gemini dein bisheriges Bild hochladen und einzelne Stellen ändern lassen. Immer nur **eine Änderung pro Nachricht**, dann klappt es am besten.
+Dein Bild ist schon sehr nah dran. Lade es in ChatGPT oder Gemini hoch und schick die Korrekturen **einzeln nacheinander**. Mehrere Änderungen in einer Nachricht klappen selten.
 
+**1. Leitern unten anschließen**
 ```
-Keep the whole picture exactly as it is, same style and layout. Only change this: extend all three ladders upwards through the earth and the street surface, so that each ladder ends directly under a round manhole cover in the street. Remove the lamps and the brickwork at the top of the shafts.
-```
-
-```
-Keep everything else exactly the same. Make the gang's hideout at the bottom centre much bigger: a wide medieval vaulted hall with two rows of thick square brick pillars, a fire basket at the far end, a loose circle of at least eight old armchairs, sofas and chairs around it, sleeping places with mattresses and blankets behind the pillars, wooden crates, a camping kitchen and a bicycle with dynamos connected to a spotlight. The storage room on the left and the warm basin on the right may become a little narrower.
+Keep the whole picture exactly as it is, same style and layout. Only change the three ladders: each ladder must go down through an opening in the floor of the upper tunnel, through an opening in the ceiling of the lower tunnel, and stand firmly on the walkway of the lower tunnel. At the bottom of each ladder add a small stone landing. No ladder may end in the brick wall.
 ```
 
+**2. Vorratsraum öffnen**
 ```
-Keep everything else exactly the same. In the room at the bottom right, remove the pipe that comes out of the ladder shaft. Instead, the warm water flows into the basin from a thick pipe coming in from the right edge of the picture, as if from a laundry building next door.
-```
-
-```
-Keep everything else exactly the same. Put an open manhole in the pavement in front of the house on the left, with the round cover pushed aside, and make the street a bit longer so that there is more space between the house and the supermarket.
+Keep everything else exactly the same. The storage room at the bottom left is closed off by a wall. Replace that wall with an open arched doorway and three stone steps leading up to the walkway of the lower tunnel, so that it is clear how to walk into the storage room.
 ```
 
+**3. Rohre logisch machen**
+```
+Keep everything else exactly the same. Fix the grey pipes in the earth: each pipe must start at a small iron street drain grate in the gutter of the street (add these grates on the surface) and must end in an open round outlet in the wall of the upper tunnel, with a little stream of water pouring into the tunnel. No pipe may start under plain paving or end in solid brick.
+```
+
+**4. Wurzeln nur unter Bäumen**
+```
+Keep everything else exactly the same. Tree roots may only be in the earth directly below a tree. Remove all roots that have no tree above them.
+```
+
+**5. Mehr Leben im Kanal**
+```
+Keep everything else exactly the same. Add small funny details of life in the sewer: several rats running along the walkways and peeking out of holes in the walls, a spider web in a corner, a few cockroaches, a frog sitting on a ledge, a bat hanging from a tunnel ceiling, a yellow rubber duck and an old shoe drifting in the water. Keep them small, like in a wimmelbild.
+```
+
+**6. Zum Schluss: hochskalieren**
 ```
 Upscale this image to the highest possible resolution without changing anything.
 ```
 
-> **Hinweis zur App:** Sobald `img/karte.png` (oder `.jpg`) da ist, schaltet die App die Dunkelheit unter der Erde ab. Dann ist das ganze Bild zu sehen. Ohne Kartenbild bleibt die gezeichnete Karte mit Taschenlampe.
+> **Wimmelbild-Idee:** Bitte die KI zusätzlich, einen kleinen grünen Alligator irgendwo im Wasser zu verstecken („hide a tiny green alligator somewhere in the water, only its eyes and snout visible“). Dann können die Kinder auf der Startkarte Orinoko suchen.
