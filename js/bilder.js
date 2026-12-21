@@ -1,6 +1,6 @@
 // Optionale Illustrationen aus dem Ordner img/ (siehe BILD-PROMPTS.md).
 // Fehlt ein Bild, bleibt die gezeichnete Grafik bzw. das Emoji stehen.
-const ENDUNGEN = ['png', 'jpg'];
+const ENDUNGEN = ['jpg', 'png'];
 const cache = new Map();
 
 function probe(src) {
