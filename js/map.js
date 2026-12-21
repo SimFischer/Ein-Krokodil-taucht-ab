@@ -139,7 +139,7 @@ const MAP_SVG = `
   <g transform="translate(0 626)"><g class="swim-back"><g transform="scale(-1 1)"><use href="#croc" x="-130" width="130" height="42"/></g></g></g>
 
   <!-- Tropfen -->
-  <g fill="#7fd6dc">
+  <g class="map-drops" fill="#7fd6dc">
     <circle cx="300" cy="428" r="3.5"><animate attributeName="cy" values="428;486" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="2.4s" repeatCount="indefinite"/></circle>
     <circle cx="930" cy="428" r="3.5"><animate attributeName="cy" values="428;486" dur="3.1s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="3.1s" begin="1s" repeatCount="indefinite"/></circle>
     <circle cx="1400" cy="428" r="3.5"><animate attributeName="cy" values="428;486" dur="2.7s" begin=".5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="2.7s" begin=".5s" repeatCount="indefinite"/></circle>
@@ -147,7 +147,7 @@ const MAP_SVG = `
   </g>
 
   <!-- Dunkelheit unter der Erde -->
-  <rect x="0" y="304" width="1600" height="596" fill="#02080a" opacity=".95" mask="url(#m-dark)"/>
+  <rect class="map-dark" x="0" y="304" width="1600" height="596" fill="#02080a" opacity=".95" mask="url(#m-dark)"/>
 
   <g class="markers"></g>
 </svg>`;

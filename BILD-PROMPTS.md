@@ -172,4 +172,4 @@ Keep everything else exactly the same. Put an open manhole in the pavement in fr
 Upscale this image to the highest possible resolution without changing anything.
 ```
 
-> **Hinweis zur App:** Unter der Erde liegt in der App eine Dunkelheit, die die Taschenlampe aufdeckt. Oben ist das Bild immer zu sehen, unten nur im Lichtkegel. Möchtest du das ganze Bild immer sichtbar haben, sag Bescheid, dann schalte ich die Dunkelheit ab, sobald ein Kartenbild da ist.
+> **Hinweis zur App:** Sobald `img/karte.png` (oder `.jpg`) da ist, schaltet die App die Dunkelheit unter der Erde ab. Dann ist das ganze Bild zu sehen. Ohne Kartenbild bleibt die gezeichnete Karte mit Taschenlampe.

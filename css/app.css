@@ -620,3 +620,6 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .pump-stufe:nth-child(1) .pump-wort { font-size: 1.3rem; }
 .pump-stufe:nth-child(2) .pump-wort { font-size: 1.8rem; }
 .pump-stufe:nth-child(3) .pump-wort { font-size: 2.4rem; color: var(--gold); }
+
+/* Mit eigenem Kartenbild: keine Dunkelheit, keine gezeichneten Tropfen */
+.map-svg.has-bild .map-dark, .map-svg.has-bild .map-drops { display: none; }
