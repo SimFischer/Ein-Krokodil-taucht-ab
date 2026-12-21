@@ -2,6 +2,7 @@ import { STATIONS as ALL } from './data.js';
 import { svgEl, toast } from './ui.js';
 import { sfx } from './sfx.js';
 import { BILD, findeBild, portrait } from './bilder.js';
+import { TEILE } from './karte-teile.js';
 
 const GROUND = 300;
 const STATIONS = ALL.filter(s => s.karte !== false);
@@ -134,6 +135,7 @@ const MAP_SVG = `
   </g>
 
   <image class="map-bild" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+  <g class="map-teile"></g>
   <!-- Schwimmende Krokodile (nur im Licht zu sehen) -->
   <g transform="translate(0 452)"><g class="swim"><use href="#croc" width="150" height="48"/></g></g>
   <g transform="translate(0 626)"><g class="swim-back"><g transform="scale(-1 1)"><use href="#croc" x="-130" width="130" height="42"/></g></g></g>
@@ -173,7 +175,28 @@ export function createMap(container, { onOpen }) {
     svg.classList.add('has-bild');
     mitBild = true;
     if (lastState) update(lastState);
+    ladeTeile();
   });
+
+  // Erzählkarte: veränderte Bildausschnitte, die beim Freischalten einer Station einblenden.
+  const teile = new Map();
+  async function ladeTeile() {
+    for (const [id, [x, y, width, height]] of Object.entries(TEILE)) {
+      const src = await findeBild(BILD.teil(id), ['png']);
+      if (!src) continue;
+      const img = svgEl('image', { href: src, x, y, width, height, class: 'map-teil', preserveAspectRatio: 'none' });
+      svg.querySelector('.map-teile').append(img);
+      teile.set(id, img);
+    }
+    if (lastState) zeigeTeile(lastState, false);
+  }
+  function zeigeTeile(state, animiert = true) {
+    for (const [id, img] of teile) {
+      const offen = state.stations[id] && state.stations[id] !== 'locked';
+      if (offen && !img.classList.contains('sichtbar') && animiert) img.classList.add('neu');
+      img.classList.toggle('sichtbar', Boolean(offen));
+    }
+  }
   const torch = svg.querySelector('.torch');
   const revealCircles = new Map();
   let fresh = null;
@@ -265,6 +288,7 @@ export function createMap(container, { onOpen }) {
 
   function update(state) {
     lastState = state;
+    zeigeTeile(state);
     markers.replaceChildren(...STATIONS.map(s => marker(s, state.stations[s.id])));
     for (const s of STATIONS) {
       if (s.y < GROUND) continue;

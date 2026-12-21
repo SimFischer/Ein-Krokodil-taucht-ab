@@ -13,10 +13,10 @@ function probe(src) {
 }
 
 // Liefert den Pfad des ersten vorhandenen Bildes (z. B. img/figuren/paul.png) oder null.
-export function findeBild(basis) {
+export function findeBild(basis, endungen = ENDUNGEN) {
   if (!cache.has(basis)) {
     cache.set(basis, (async () => {
-      for (const e of ENDUNGEN) {
+      for (const e of endungen) {
         const src = await probe(`${basis}.${e}`);
         if (src) return src;
       }
@@ -29,7 +29,8 @@ export function findeBild(basis) {
 export const BILD = {
   karte: 'img/karte',
   figur: id => `img/figuren/${id}`,
-  station: id => `img/stationen/${id}`
+  station: id => `img/stationen/${id}`,
+  teil: id => `img/karte-teile/${id}`
 };
 
 // Ersetzt den Platzhalter (z. B. ein Emoji) durch ein Porträt, sobald das Bild gefunden wurde.

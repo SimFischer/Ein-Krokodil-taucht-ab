@@ -189,3 +189,61 @@ Upscale this image to the highest possible resolution without changing anything.
 ```
 
 > **Wimmelbild-Idee:** Bitte die KI zusätzlich, einen kleinen grünen Alligator irgendwo im Wasser zu verstecken („hide a tiny green alligator somewhere in the water, only its eyes and snout visible“). Dann können die Kinder auf der Startkarte Orinoko suchen.
+
+## 7. Erzählkarte: Die Karte verändert sich mit der Geschichte → `img/karte-teile/`
+
+Mit jeder freigeschalteten Station verändert sich ein Stück der Karte. Der Gully geht auf, Orinoko schwimmt im Kanal, die Bande sitzt am Feuer. Am Ende erzählt die Karte das ganze Buch.
+
+### So geht's
+
+1. **Grundbild erstellen** (Prompt unten): Das ist deine Karte im leeren Anfangszustand. Speichere sie als `img/karte.jpg` oder schick sie mir.
+2. **Pro Station eine Bearbeitung:** Lade jedes Mal **das Grundbild** hoch, nicht das Ergebnis der letzten Bearbeitung. Am besten nutzt du ChatGPT mit dem **Auswahlpinsel**: nur die genannte Stelle anmalen, dann den Prompt schicken. Das Bild muss 16:9 bleiben.
+3. **Speichern:** Lege alle Ergebnisse in einen Ordner. Benenne jede Datei nach der Station, also `loch.png`, `haus.png`, `rohre.png` usw. (die Namen stehen in der Tabelle).
+4. **Ausschneiden:** Schick mir den Ordner, oder führe das Skript selbst aus:
+   ```powershell
+   .\tools\karten-teile.ps1 -Quelle "C:\Pfad\zum\Ordner"
+   ```
+   Es schneidet aus jedem Bild nur den veränderten Bereich mit weichem Rand aus und legt ihn in `img/karte-teile/`. Die App blendet ihn ein, sobald die Station freigeschaltet ist.
+
+**Wichtig:** Die Veränderung muss **innerhalb des Bereichs** passieren, der in der Tabelle steht. Alles außerhalb wird abgeschnitten. Ist eine Bearbeitung misslungen, lass sie einfach weg. Dann bleibt die Karte bei dieser Station unverändert.
+
+### Prompt für das Grundbild
+
+```
+Keep this picture exactly as it is: same style, same layout, same size, same colours. Only make these changes so that it shows the quiet starting state:
+- The open manhole in front of the house on the left is now closed, its round cover lies in place.
+- Remove the yellow rubber duck and the red shoe from the water.
+- The shelves in the storage room at the bottom left are almost empty, only a few dusty jars.
+- All armchairs and sofas in the big vaulted hall are empty.
+- The warm water basin at the bottom right is empty of animals.
+Change nothing else.
+```
+
+### Bearbeitungs-Prompts pro Station
+
+Jeder Prompt beginnt mit diesem Satz. Kopiere ihn jedes Mal davor:
+
+```
+Keep the whole picture exactly as it is, same style, same layout, same size. Change only the marked area as described, everything else stays pixel-identical:
+```
+
+| Datei | Wo malst du an? | Prompt (nach dem Anfangssatz) |
+|---|---|---|
+| `haus.png` | Pauls Haus oben links | `Warm light in the ground-floor window of the house on the left. Through the window you can see a boy with brown messy hair and a striped shirt arguing with his older sister, she has her hands on her hips.` |
+| `loch.png` | Gully vor Pauls Haus | `The manhole in front of the house is open, its cover pushed aside. A bright cone of torchlight shines from above down into the shaft.` |
+| `auftauchen.png` | Gully in der Straßenmitte | `The manhole in the middle of the street is open. Bright warm daylight falls down into the shaft in a wide beam, with dust glittering in the light.` |
+| `tonne.png` | Container vor dem Supermarkt | `The lids of the green waste containers are open. Two children with head torches lean over them and look inside, one holds up a bag of bread rolls.` |
+| `baumarkt.png` | Baumarkt oben rechts | `The hardware store is dark inside. Beams of flashlights move between the shelves, and a flashing blue light shines on the wall.` |
+| `fundstuecke.png` | oberer Kanal, links | `Strange lost things drift in the water: a yellow rubber duck, an old red sneaker, a pair of tights, a plastic bottle and a small toy car.` |
+| `bande.png` | oberer Kanal, links der Mitte | `Several children with head torches stand on the walkway, their lights pointing at the viewer. Behind them, faces of more children peek out of the dark.` |
+| `rohre.png` | oberer Kanal, Mitte | `A small green alligator swims in the water of the tunnel, only its back, eyes and snout above the surface, leaving little ripples behind.` |
+| `wahrheiten.png` | oberer Kanal, rechts der Mitte | `A teenage girl with a small fluffy white dog in her arms climbs carefully down the ladder onto the walkway.` |
+| `brief.png` | oberer Kanal, rechts | `A glass bottle with a rolled-up letter inside drifts in the water, gleaming in the lamplight.` |
+| `dilemma.png` | unterer Kanal, links | `Two groups of children stand facing each other on the walkway, arguing, one group points towards the water, the other towards the hideout.` |
+| `eid.png` | unterer Kanal, Mitte | `A large stone tablet with carved lines of illegible scribbles hangs on the tunnel wall, lit by two burning torches.` |
+| `floss.png` | unterer Kanal, rechts | `A home-made raft of boards, empty barrels and rope floats in the water, with a small flag on a stick.` |
+| `vorrat.png` | Vorratsraum unten links | `The shelves of the storage room are full: tins, jars of jam, bread, apples, pasta packets and crates of vegetables.` |
+| `lager.png` | großer Saal unten Mitte | `Children sit in the armchairs and sofas around the fire, laughing and talking, some with blankets over their knees, one holds a mug of tea.` |
+| `waerme.png` | warmes Becken unten rechts | `A green alligator lies happily in the warm steaming water basin, eyes half closed, only head and back above the water.` |
+
+> **Figuren wiedererkennen:** Wenn die Kinder bestimmte Figuren erkennen sollen, kopiere die Beschreibung aus der Figuren-Bibel (Abschnitt 3) in den Prompt, zum Beispiel für Tom das rote und für Ole das blaue Halstuch.

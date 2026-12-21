@@ -30,6 +30,8 @@ npx http-server -p 8080
 
 Die App läuft ohne Bilder und zeigt dann gezeichnete Grafiken und Emojis. Legst du Illustrationen in den Ordner `img/`, erscheinen sie automatisch: als Hintergrundkarte, als Figurenporträts und als Stationsbilder mit dem Knopf „🖼️ Bild“. Dateinamen und fertige Prompts stehen in [BILD-PROMPTS.md](BILD-PROMPTS.md).
 
+**Erzählkarte:** Liegen in `img/karte-teile/` Ausschnitte der Karte (`loch.png`, `lager.png` …), blendet die App sie ein, sobald die Station freigeschaltet ist. So verändert sich die Karte mit der Geschichte. Die Ausschnitte erzeugt das Skript `tools/karten-teile.ps1` aus bearbeiteten Gesamtbildern (siehe BILD-PROMPTS.md, Abschnitt 7). Die Bereiche stehen in `js/karte-teile.js`.
+
 ## Lehrkraftmodus
 
 Den Titel „Abgetaucht!“ oben links antippen. Dort lassen sich:

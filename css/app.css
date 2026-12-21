@@ -623,3 +623,8 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 
 /* Mit eigenem Kartenbild: keine Dunkelheit, keine gezeichneten Tropfen */
 .map-svg.has-bild .map-dark, .map-svg.has-bild .map-drops { display: none; }
+
+/* Erzählkarte: Kartenteile blenden beim Freischalten ein */
+.map-teil { opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+.map-teil.sichtbar { opacity: 1; }
+.map-teil.neu.sichtbar { transition: opacity 2.4s ease .6s; }
