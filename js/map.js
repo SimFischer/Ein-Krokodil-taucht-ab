@@ -156,8 +156,10 @@ const MAP_SVG = `
 
 // Knopf-Positionen passend zum Kartenbild img/karte.* (nur wenn das Bild vorhanden ist)
 const BILD_POS = {
-  haus: [250, 150], loch: [400, 250], auftauchen: [820, 222], tonne: [1040, 175], baumarkt: [1470, 150],
-  dilemma: [330, 590], eid: [760, 590], floss: [1330, 590], lager: [700, 780]
+  haus: [250, 150], loch: [480, 252], auftauchen: [740, 168], tonne: [1190, 175], baumarkt: [1520, 190],
+  fundstuecke: [270, 335], bande: [712, 268], rohre: [960, 338], wahrheiten: [1235, 340], brief: [1480, 352],
+  dilemma: [358, 555], eid: [1048, 555], floss: [1335, 548],
+  vorrat: [340, 800], lager: [612, 692], waerme: [1460, 700]
 };
 
 export function createMap(container, { onOpen }) {

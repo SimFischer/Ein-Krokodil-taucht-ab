@@ -203,9 +203,11 @@ Mit jeder freigeschalteten Station verändert sich ein Stück der Karte. Der Gul
    ```powershell
    .\tools\karten-teile.ps1 -Quelle "C:\Pfad\zum\Ordner"
    ```
-   Es schneidet aus jedem Bild nur den veränderten Bereich mit weichem Rand aus und legt ihn in `img/karte-teile/`. Die App blendet ihn ein, sobald die Station freigeschaltet ist.
+   Es vergleicht jedes Bild mit dem Grundbild, findet selbst, was sich verändert hat, und schneidet nur diese Stellen mit weichem Rand aus. Die Ausschnitte landen in `img/karte-teile/`, die Bereiche trägt es in `js/karte-teile.js` ein. Die App blendet jeden Ausschnitt ein, sobald die Station freigeschaltet ist.
 
-**Wichtig:** Die Veränderung muss **innerhalb des Bereichs** passieren, der in der Tabelle steht. Alles außerhalb wird abgeschnitten. Ist eine Bearbeitung misslungen, lass sie einfach weg. Dann bleibt die Karte bei dieser Station unverändert.
+**Wichtig:** Das Grundbild in `img/karte.jpg` muss genau das Bild sein, von dem du die Bearbeitungen gemacht hast. Kleine Nebenveränderungen, die die KI zufällig mitmacht, filtert das Skript heraus. Ist eine Bearbeitung misslungen, lass sie einfach weg. Dann bleibt die Karte bei dieser Station unverändert.
+
+Die Stationsknöpfe stehen bei einem Kartenbild an eigenen Stellen neben den Szenen (`BILD_POS` in `js/map.js`). Wird eine Szene einmal von einem Knopf verdeckt, lassen sich diese Positionen dort anpassen.
 
 ### Prompt für das Grundbild
 
